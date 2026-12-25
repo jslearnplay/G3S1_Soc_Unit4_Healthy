@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快樂童年守護基地｜翰林三上社會 第四單元</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif'],
+          },
+          colors: {
+            grass: {
+              50: '#F7FBF7',
+              100: '#E8F5E9',
+              200: '#C8E6C9',
+              500: '#43A047',
+              700: '#2E7D32',
+              800: '#1B5E20',
+            },
+            sun: {
+              50: '#FFFDF5',
+              100: '#FFF8E1',
+              200: '#FFECB3',
+              500: '#F9A825',
+              600: '#F57F17',
+            },
+            skybase: {
+              50: '#F0F9FF',
+              100: '#E1F5FE',
+              200: '#B3E5FC',
+              600: '#0288D1',
+              700: '#0277BD',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7FBF7;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 重點關鍵詞膠囊 */
+    .kw {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFF8E1;
+      color: #C65102;
+      border: 2px solid #F9A825;
+      border-radius: 9999px;
+      padding: 0.05rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      vertical-align: baseline;
+    }
+    .kw:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(249, 168, 37, 0.25);
+    }
+    .kw.masked {
+      background-color: #2E7D32;
+      color: transparent;
+      border-color: #1B5E20;
+      position: relative;
+      min-width: 3.4rem;
+    }
+    .kw.masked::after {
+      content: "？點我";
+      color: #FFFFFF;
+      font-size: 0.85em;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.05em;
+    }
+    .kw.masked.revealed {
+      background-color: #E8F5E9;
+      color: #1B5E20;
+      border-color: #43A047;
+    }
+    .kw.masked.revealed::after {
+      content: none;
+    }
+
+    /* 語音朗讀按鈕動畫 */
+    .speak-btn.speaking {
+      background-color: #F9A825 !important;
+      color: #FFFFFF !important;
+      border-color: #F57F17 !important;
+      animation: pulse-ring 1.2s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(249, 168, 37, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(249, 168, 37, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 168, 37, 0); }
+    }
+
+    /* 3D 翻翻卡 */
+    .flip-card {
+      perspective: 1000px;
+      height: 230px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 樹狀圖連接線 */
+    .tree-branch {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .tree-branch::before {
+      content: "";
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0.75rem;
+      width: 3px;
+      background-color: #C8E6C9;
+      border-radius: 999px;
+    }
+    .tree-node {
+      position: relative;
+    }
+    .tree-node::before {
+      content: "";
+      position: absolute;
+      left: -1rem;
+      top: 1.35rem;
+      width: 1rem;
+      height: 3px;
+      background-color: #C8E6C9;
+    }
+
+    /* 分頁淡入 */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頁首區塊 -->
+  <header class="bg-gradient-to-r from-grass-700 via-grass-500 to-skybase-600 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- 內嵌可愛 SVG 盾牌嫩芽徽章 -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/95 rounded-2xl p-2 shadow-md flex-shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 80 80" class="w-full h-full" aria-label="快樂童年守護基地徽章">
+            <!-- 盾牌外框 -->
+            <path d="M40 6 L68 17 V38 C68 56 55 68 40 74 C25 68 12 56 12 38 V17 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round"/>
+            <!-- 暖陽半圓 -->
+            <circle cx="40" cy="30" r="11" fill="#F9A825"/>
+            <!-- 嫩芽莖與葉 -->
+            <path d="M40 58 V36" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+            <path d="M40 46 C28 46 24 37 26 31 C34 31 40 37 40 46 Z" fill="#43A047" stroke="#2E7D32" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M40 42 C52 42 56 33 54 27 C46 27 40 33 40 42 Z" fill="#66BB6A" stroke="#2E7D32" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- 底部微笑弧線 -->
+            <path d="M31 61 Q40 66 49 61" fill="none" stroke="#0288D1" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block bg-sun-500 text-white text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full mb-1 shadow-sm">
+            翰林三上社會・第四單元
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-wide drop-shadow-sm">
+            快樂童年守護基地
+          </h1>
+          <p class="text-grass-100 text-sm sm:text-base mt-0.5 font-medium">
+            健康成長的快樂童年｜互動重點與素養探索網頁
+          </p>
+        </div>
+      </div>
+
+      <!-- 全域學習輔助列 -->
+      <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-full md:w-auto">
+        <!-- 語速切換 -->
+        <div class="flex items-center bg-white/95 text-gray-800 rounded-xl p-1 shadow-sm">
+          <span class="text-xs font-bold text-grass-700 px-2">🔊 語速</span>
+          <button onclick="setSpeechRate(0.75)" id="rate-075" class="rate-btn px-2.5 py-1 text-xs font-bold rounded-lg transition text-gray-600 hover:bg-grass-100">慢 0.75x</button>
+          <button onclick="setSpeechRate(1.0)" id="rate-100" class="rate-btn px-2.5 py-1 text-xs font-bold rounded-lg transition bg-grass-700 text-white">正常 1.0x</button>
+          <button onclick="setSpeechRate(1.25)" id="rate-125" class="rate-btn px-2.5 py-1 text-xs font-bold rounded-lg transition text-gray-600 hover:bg-grass-100">快 1.25x</button>
+        </div>
+        <button onclick="stopSpeech()" class="bg-white/95 hover:bg-red-50 text-red-600 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-sm transition flex items-center gap-1">
+          ⏹ 停止朗讀
+        </button>
+        <!-- 重點關鍵字自測開關 -->
+        <button onclick="toggleGlobalMask()" id="global-mask-btn" class="bg-sun-500 hover:bg-sun-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+          🙈 切換遮蔽自測模式
+        </button>
+      </div>
+    </div>
+
+    <!-- 五大主分頁導覽列 -->
+    <nav class="bg-white/95 text-gray-700 border-t border-grass-200 shadow-sm sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-2 sm:px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchTab('tree')" data-tab="tree" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-grass-700 text-white shadow">
+          🌳 重點樹狀圖
+        </button>
+        <button onclick="switchTab('l1')" data-tab="l1" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-grass-50 text-gray-700 hover:bg-grass-100">
+          🛡️ 第 1 課 守護健康和安全
+        </button>
+        <button onclick="switchTab('l2')" data-tab="l2" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-grass-50 text-gray-700 hover:bg-grass-100">
+          🔒 第 2 課 保護和尊重隱私
+        </button>
+        <button onclick="switchTab('l3')" data-tab="l3" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-grass-50 text-gray-700 hover:bg-grass-100">
+          🤝 第 3 課 和同學和諧相處
+        </button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-sun-100 text-amber-900 hover:bg-sun-200">
+          🏆 素養情境挑戰
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 狀態提示 Toast（取代 alert） -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-gray-900 text-white text-sm font-bold px-4 py-3 rounded-2xl shadow-xl transition-all"></div>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 sm:py-8 flex-1">
+
+    <!-- ==================== 分頁 1：重點樹狀圖 ==================== -->
+    <section id="panel-tree" class="tab-panel active space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-grass-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-grass-800 flex items-center gap-2">
+            🌳 第四單元 重點樹狀圖
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base mt-1">
+            點擊「遮蔽自測」可以把黃色重點詞變成問號方塊，點一下方塊就能揭曉答案，考前複習超方便！
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setGlobalMask(false)" class="px-3.5 py-2 rounded-xl bg-grass-100 hover:bg-grass-200 text-grass-800 font-bold text-sm transition">
+            👁️ 全部顯示
+          </button>
+          <button onclick="setGlobalMask(true)" class="px-3.5 py-2 rounded-xl bg-grass-700 hover:bg-grass-800 text-white font-bold text-sm transition">
+            🙈 全部遮蔽自測
+          </button>
+        </div>
+      </div>
+
+      <!-- 樹狀圖：第一課 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-l-8 border-grass-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-xl font-black text-grass-800 bg-grass-100 px-4 py-1.5 rounded-2xl">
+            第一課｜守護健康和安全
+          </h3>
+          <button onclick="speakText('第一課，守護健康和安全。一、兒童的生存與成長：每個人的生存與成長都應該受到保障；到學校接受教育，能讓身心健康發展；家人給予的愛與關懷，讓我們有健康快樂的童年。二、守護兒童的安全：熟悉的家也潛藏著危險；外出時，要注意周遭安全。三、兒童的保健與醫療：護理師為學生測量身高、體重；醫師到校接種疫苗，進行健康檢查等。', this)" class="speak-btn px-3 py-1.5 rounded-xl bg-skybase-100 hover:bg-skybase-200 text-skybase-700 font-bold text-sm border border-skybase-200 transition">
+            🔊 朗讀第一課樹狀圖
+          </button>
+        </div>
+        <div class="tree-branch space-y-4">
+          <div class="tree-node bg-grass-50 rounded-2xl p-4 border border-grass-200">
+            <div class="font-bold text-grass-800 text-base sm:text-lg mb-2">🌱 兒童的生存與成長</div>
+            <ul class="space-y-2 text-gray-800 text-base leading-relaxed">
+              <li>1. 每個人的 <span class="kw">生存</span> 與 <span class="kw">成長</span> 都應該受到保障。</li>
+              <li>2. 到學校接受 <span class="kw">教育</span> ，能讓身心 <span class="kw">健康發展</span> 。</li>
+              <li>3. 家人給予的 <span class="kw">愛與關懷</span> ，讓我們有健康快樂的童年。</li>
+            </ul>
+          </div>
+          <div class="tree-node bg-grass-50 rounded-2xl p-4 border border-grass-200">
+            <div class="font-bold text-grass-800 text-base sm:text-lg mb-2">🛡️ 守護兒童的安全</div>
+            <ul class="space-y-2 text-gray-800 text-base leading-relaxed">
+              <li>1. 熟悉的 <span class="kw">家</span> 也潛藏著危險。</li>
+              <li>2. 外出時，要注意 <span class="kw">周遭安全</span> 。</li>
+            </ul>
+          </div>
+          <div class="tree-node bg-grass-50 rounded-2xl p-4 border border-grass-200">
+            <div class="font-bold text-grass-800 text-base sm:text-lg mb-2">🩺 兒童的保健與醫療</div>
+            <ul class="space-y-2 text-gray-800 text-base leading-relaxed">
+              <li>1. <span class="kw">護理師</span> 為學生測量 <span class="kw">身高</span> 、 <span class="kw">體重</span> 。</li>
+              <li>2. <span class="kw">醫師</span> 到校接種 <span class="kw">疫苗</span> ，進行健康檢查等。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 樹狀圖：第二課 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-l-8 border-skybase-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-xl font-black text-skybase-700 bg-skybase-100 px-4 py-1.5 rounded-2xl">
+            第二課｜保護和尊重隱私
+          </h3>
+          <button onclick="speakText('第二課，保護和尊重隱私。一、隱私是什麼？不希望被人隨便看到或知道的事。二、保護自己的隱私：個人身體、電話號碼、住址、出生日期，有權決定不讓人看到或知道。三、尊重他人的隱私：未經允許，不可以打開別人的書包或筆記；要保守朋友的祕密。', this)" class="speak-btn px-3 py-1.5 rounded-xl bg-skybase-100 hover:bg-skybase-200 text-skybase-700 font-bold text-sm border border-skybase-200 transition">
+            🔊 朗讀第二課樹狀圖
+          </button>
+        </div>
+        <div class="tree-branch space-y-4">
+          <div class="tree-node bg-skybase-50 rounded-2xl p-4 border border-skybase-200">
+            <div class="font-bold text-skybase-700 text-base sm:text-lg mb-2">❓ 隱私是什麼？</div>
+            <p class="text-gray-800 text-base leading-relaxed">不希望被人隨便看到或知道的事。</p>
+          </div>
+          <div class="tree-node bg-skybase-50 rounded-2xl p-4 border border-skybase-200">
+            <div class="font-bold text-skybase-700 text-base sm:text-lg mb-2">🔒 保護自己的隱私</div>
+            <p class="text-gray-800 text-base leading-relaxed">
+              <span class="kw">個人身體</span> 、 <span class="kw">電話號碼</span> 、 <span class="kw">住址</span> 、 <span class="kw">出生日期</span> 有權決定不讓人看到或知道。
+            </p>
+          </div>
+          <div class="tree-node bg-skybase-50 rounded-2xl p-4 border border-skybase-200">
+            <div class="font-bold text-skybase-700 text-base sm:text-lg mb-2">🤝 尊重他人的隱私</div>
+            <ul class="space-y-2 text-gray-800 text-base leading-relaxed">
+              <li>1. 未經允許，不可以打開別人的 <span class="kw">書包</span> 或 <span class="kw">筆記</span> 。</li>
+              <li>2. 要保守朋友的 <span class="kw">祕密</span> 。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 樹狀圖：第三課 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-l-8 border-sun-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-xl font-black text-amber-900 bg-sun-100 px-4 py-1.5 rounded-2xl">
+            第三課｜和同學和諧相處
+          </h3>
+          <button onclick="speakText('第三課，和同學和諧相處。一、要尊重，不要歧視：每個人的各方面都不同，但是都擁有平等的權利；遇到和自己不一樣的人，要保持尊重與理解的態度。二、以行動拒絕霸凌：各種霸凌會讓人身體或內心受到傷害，例如取綽號、取笑、排擠、毆打、網路上散播謠言等；同學被霸凌時要以行動幫助他。', this)" class="speak-btn px-3 py-1.5 rounded-xl bg-skybase-100 hover:bg-skybase-200 text-skybase-700 font-bold text-sm border border-skybase-200 transition">
+            🔊 朗讀第三課樹狀圖
+          </button>
+        </div>
+        <div class="tree-branch space-y-4">
+          <div class="tree-node bg-sun-50 rounded-2xl p-4 border border-sun-200">
+            <div class="font-bold text-amber-900 text-base sm:text-lg mb-2">🌈 要尊重，不要歧視</div>
+            <ul class="space-y-2 text-gray-800 text-base leading-relaxed">
+              <li>1. 每個人的各方面都不同，但是都擁有 <span class="kw">平等</span> 的權利。</li>
+              <li>2. 遇到和自己不一樣的人，要保持 <span class="kw">尊重</span> 與 <span class="kw">理解</span> 的態度。</li>
+            </ul>
+          </div>
+          <div class="tree-node bg-sun-50 rounded-2xl p-4 border border-sun-200">
+            <div class="font-bold text-amber-900 text-base sm:text-lg mb-2">✋ 以行動拒絕霸凌</div>
+            <ul class="space-y-2 text-gray-800 text-base leading-relaxed">
+              <li>1. 各種霸凌會讓人身體或內心受到傷害，例如：取綽號、取笑、排擠、毆打、網路上散播謠言等。</li>
+              <li>2. 同學被霸凌時要以行動幫助他。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：第 1 課 守護健康和安全 ==================== -->
+    <section id="panel-l1" class="tab-panel space-y-8">
+      <!-- 模組 A：成長守護卡 -->
+      <div>
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="text-2xl font-black text-grass-800">🌱 模組 A｜兒童的生存與成長</h2>
+          <span class="text-sm font-bold text-grass-700 bg-grass-100 px-3 py-1 rounded-full">生存與成長都應受到保障</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- 卡 1 -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-grass-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-lg font-black text-grass-800">🏡 家庭與社會</span>
+                <button onclick="speakText('家庭與社會提供充足的食物、乾淨的飲用水、安全的生活環境、基本的醫療照顧，滿足我們的生活需求。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <p class="text-gray-700 leading-relaxed text-base">
+                提供<strong>充足的食物</strong>、<strong>乾淨的飲用水</strong>、<strong>安全的生活環境</strong>與<strong>基本的醫療照顧</strong>，滿足我們的生活需求。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-grass-100 text-xs font-bold text-grass-700">✨ 保障基本生活需求</div>
+          </div>
+          <!-- 卡 2 -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-skybase-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-lg font-black text-skybase-700">🏫 學校教育</span>
+                <button onclick="speakText('到學校接受教育，與同學一起學習與成長，能讓我們的身心健康發展。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <p class="text-gray-700 leading-relaxed text-base">
+                到 <span class="kw">學校</span> 接受教育，與同學一起學習與成長，讓我們的身心可以 <span class="kw">健康發展</span> 。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-skybase-100 text-xs font-bold text-skybase-700">✨ 學習知識與人際互動</div>
+          </div>
+          <!-- 卡 3 -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-sun-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-lg font-black text-amber-800">💛 家人的愛與關懷</span>
+                <button onclick="speakText('家人關心我們的身體狀況，帶我們到戶外遊玩或運動，接觸陽光與大自然，給予我們愛與關懷，讓我們有健康快樂的童年。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <p class="text-gray-700 leading-relaxed text-base">
+                關心我們的 <span class="kw">身體狀況</span> ，帶我們到 <span class="kw">戶外遊玩或運動</span> 接觸陽光與大自然，給予 <span class="kw">愛</span> 與 <span class="kw">關懷</span> 。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sun-100 text-xs font-bold text-amber-800">✨ 陪伴我們快樂長大</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模組 B：安全放大鏡 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-grass-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-black text-grass-800">🔍 模組 B｜安全放大鏡</h2>
+            <p class="text-gray-600 text-sm sm:text-base">切換「居家環境」與「外出環境」，找出潛藏的危險與保護方法！</p>
+          </div>
+          <div class="flex bg-grass-100 p-1.5 rounded-2xl gap-1.5">
+            <button onclick="switchSafety('home')" id="safety-btn-home" class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition bg-grass-700 text-white shadow">
+              🏠 居家環境安全
+            </button>
+            <button onclick="switchSafety('outside')" id="safety-btn-outside" class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition text-grass-800 hover:bg-grass-200">
+              🚶 外出環境安全
+            </button>
+          </div>
+        </div>
+
+        <!-- 居家安全內容 -->
+        <div id="safety-home" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <div class="bg-sun-50 rounded-2xl p-5 border border-sun-200 flex flex-col items-center text-center">
+            <!-- 手繪感居家安全 SVG -->
+            <svg viewBox="0 0 220 140" class="w-56 h-36 mb-3" aria-label="居家安全插圖">
+              <rect x="20" y="25" width="180" height="100" rx="16" fill="#FFF8E1" stroke="#F9A825" stroke-width="3"/>
+              <!-- 窗戶通風 -->
+              <rect x="35" y="42" width="52" height="44" rx="6" fill="#E1F5FE" stroke="#0288D1" stroke-width="3"/>
+              <line x1="61" y1="42" x2="61" y2="86" stroke="#0288D1" stroke-width="2.5"/>
+              <path d="M95 55 Q107 50 118 55 M95 68 Q107 63 118 68" fill="none" stroke="#0288D1" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- 熱水器 -->
+              <rect x="135" y="40" width="44" height="58" rx="8" fill="#FFFFFF" stroke="#2E7D32" stroke-width="3"/>
+              <circle cx="157" cy="64" r="9" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+              <path d="M153 64 L156 67 L162 60" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="157" y="90" text-anchor="middle" font-size="9" font-weight="bold" fill="#2E7D32">合格標章</text>
+              <text x="110" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="#C65102">通風良好・地面防滑</text>
+            </svg>
+            <p class="font-bold text-amber-900 text-base">熟悉的 <span class="kw">家</span> 也潛藏著危險，要隨時留意！</p>
+          </div>
+          <div class="space-y-4">
+            <div class="bg-grass-50 rounded-2xl p-4 border border-grass-200">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-black text-grass-800 text-lg">🔥 使用瓦斯熱水器注意事項</h3>
+                <button onclick="speakText('使用瓦斯熱水器的注意事項：第一，要選購有合格標章的熱水器。第二，安裝與使用時要留意通風，周邊不放置雜物。第三，挑選合格的業者協助安裝，並定期檢修。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 text-gray-700 text-base">
+                <li>選購有<strong>合格標章</strong>的熱水器。</li>
+                <li>安裝與使用時要留意<strong>通風</strong>，周邊<strong>不放置雜物</strong>。</li>
+                <li>挑選<strong>合格業者</strong>協助安裝，並<strong>定期檢修</strong>。</li>
+              </ul>
+            </div>
+            <div class="bg-skybase-50 rounded-2xl p-4 border border-skybase-200">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-black text-skybase-700 text-lg">🚿 浴室防滑安全</h3>
+                <button onclick="speakText('浴室地面容易濕滑，不可以奔跑進入浴室，避免跌倒受傷。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <p class="text-gray-700 text-base">浴室地面濕滑，<strong>不可奔跑進入</strong>，避免滑倒受傷。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 外出安全內容 -->
+        <div id="safety-outside" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <div class="bg-skybase-50 rounded-2xl p-5 border border-skybase-200 flex flex-col items-center text-center">
+            <!-- 手繪感愛心服務站 SVG -->
+            <svg viewBox="0 0 220 140" class="w-56 h-36 mb-3" aria-label="愛心服務站標誌">
+              <rect x="20" y="20" width="180" height="104" rx="18" fill="#FFFFFF" stroke="#0288D1" stroke-width="3"/>
+              <!-- 商店屋頂 -->
+              <path d="M55 52 L110 28 L165 52 Z" fill="#F9A825" stroke="#C65102" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- 商店主體 -->
+              <rect x="65" y="52" width="90" height="54" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5"/>
+              <!-- 愛心符號 -->
+              <path d="M110 92 C110 92 90 80 90 69 C90 62 96 58 102 58 C106 58 109 61 110 64 C111 61 114 58 118 58 C124 58 130 62 130 69 C130 80 110 92 110 92 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/>
+              <text x="110" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#0277BD">愛心服務站・安心求助</text>
+            </svg>
+            <p class="font-bold text-skybase-700 text-base">外出時，要隨時注意 <span class="kw">周遭安全</span> ！</p>
+          </div>
+          <div class="space-y-4">
+            <div class="bg-grass-50 rounded-2xl p-4 border border-grass-200">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-black text-grass-800 text-lg">🚦 交通安全守則</h3>
+                <button onclick="speakText('走在馬路上，要遵守交通號誌變化通行，並且注意左右來車，保護自己不受意外傷害。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <p class="text-gray-700 text-base">過馬路遵守<strong>交通號誌變化</strong>通行並注意來車，保護自己不受意外傷害。</p>
+            </div>
+            <div class="bg-red-50 rounded-2xl p-4 border border-red-200">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-black text-red-700 text-lg">❤️ 認明「愛心服務站」</h3>
+                <button onclick="speakText('愛心服務站是由內政部與教育部共同合作，邀請中小學校園附近商家擔任。學童在就學途中遇到危險或需要協助時，愛心服務站可以提供暫時的庇護或協助聯繫家人。', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀</button>
+              </div>
+              <p class="text-gray-700 text-base leading-relaxed">
+                由<strong>內政部</strong>與<strong>教育部</strong>共同合作，邀請校園附近商家擔任。就學途中遇到危險或需要協助時，可提供<strong>暫時的庇護</strong>或協助聯繫家人。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模組 C：校園保健站與醫療 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-skybase-200">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="text-2xl font-black text-skybase-700">🩺 模組 C｜兒童的保健與醫療</h2>
+          <button onclick="speakText('學校為了維護我們的健康，有許多保健措施。健康中心的護理師定期幫我們測量身高、體重，了解生長情形；並安排醫師到校接種疫苗與健康檢查。疫苗是用細菌或病毒等製成的生物製劑，接種能獲得免疫力，例如流感疫苗。學校也提供豐盛的營養午餐和乾淨的飲用水。生病時，到醫院就診，醫師與護理師能提供專業的醫療服務與照顧。', this)" class="speak-btn text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀本區重點</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-skybase-50 rounded-2xl p-4 border border-skybase-200">
+            <h3 class="font-black text-skybase-700 text-lg mb-2">🏥 學校健康中心</h3>
+            <ul class="space-y-2 text-gray-700 text-base">
+              <li>• <span class="kw">護理師</span> 定期測量 <span class="kw">身高</span> 、 <span class="kw">體重</span> ，了解生長情形。</li>
+              <li>• 安排 <span class="kw">醫師</span> 到校接種 <span class="kw">疫苗</span> 與健康檢查。</li>
+            </ul>
+            <div class="mt-3 bg-white rounded-xl p-2.5 text-xs sm:text-sm text-gray-600 border border-skybase-100">
+              💡 <strong>什麼是疫苗？</strong>用細菌或病毒等製成的生物製劑，接種後可獲得<strong>免疫力</strong>（如流感疫苗）。
+            </div>
+          </div>
+          <div class="bg-grass-50 rounded-2xl p-4 border border-grass-200">
+            <h3 class="font-black text-grass-800 text-lg mb-2">🍱 校園健康設施</h3>
+            <p class="text-gray-700 text-base leading-relaxed">
+              學校提供豐盛的 <span class="kw">營養午餐</span> 和乾淨的 <span class="kw">飲用水</span> ，幫助我們均衡飲食、頭好壯壯！
+            </p>
+          </div>
+          <div class="bg-sun-50 rounded-2xl p-4 border border-sun-200">
+            <h3 class="font-black text-amber-800 text-lg mb-2">🚑 生病專業就診</h3>
+            <p class="text-gray-700 text-base leading-relaxed">
+              生病時，應到 <span class="kw">醫院</span> 就診，由專業的 <span class="kw">醫師</span> 與 <span class="kw">護理師</span> 提供醫療服務與照顧。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模組 D：探究社會有絕招 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-sun-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-2xl font-black text-amber-900">💡 模組 D｜探究社會有絕招（四步驟）</h2>
+          <button onclick="speakText('探究社會有絕招：當生活中有影響健康或安全的事，例如午餐時間同學夾飯菜時，有人說話把口水噴到餐盒裡。第一步找出事實；第二步說明感受，覺得不衛生、不太開心；第三步提出發現，和善提醒同學夾菜時不要說話；第四步美好未來，實際做做看，並與同學分享行動後的感受及想法。', this)" class="speak-btn text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀四步驟</button>
+        </div>
+        <p class="text-gray-600 text-sm sm:text-base mb-4">
+          點擊下方步驟按鈕，看看遇到「影響健康或安全的事」時該怎麼解決：
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+          <button onclick="showInquiryStep(0)" id="inq-btn-0" class="inq-btn px-3 py-3 rounded-2xl font-bold text-sm sm:text-base bg-sun-500 text-white shadow transition">1. 找出事實</button>
+          <button onclick="showInquiryStep(1)" id="inq-btn-1" class="inq-btn px-3 py-3 rounded-2xl font-bold text-sm sm:text-base bg-sun-100 text-amber-900 hover:bg-sun-200 transition">2. 說明感受</button>
+          <button onclick="showInquiryStep(2)" id="inq-btn-2" class="inq-btn px-3 py-3 rounded-2xl font-bold text-sm sm:text-base bg-sun-100 text-amber-900 hover:bg-sun-200 transition">3. 提出發現</button>
+          <button onclick="showInquiryStep(3)" id="inq-btn-3" class="inq-btn px-3 py-3 rounded-2xl font-bold text-sm sm:text-base bg-sun-100 text-amber-900 hover:bg-sun-200 transition">4. 美好未來</button>
+        </div>
+        <div id="inq-content" class="bg-sun-50 border-2 border-sun-200 rounded-2xl p-5 text-gray-800 text-base sm:text-lg leading-relaxed">
+          <!-- JS 動態填入 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：第 2 課 保護和尊重隱私 ==================== -->
+    <section id="panel-l2" class="tab-panel space-y-8">
+      <!-- 模組 A：隱私是什麼 ＋ 隱私辨識小挑戰 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-skybase-200">
+        <div class="flex flex-col md:flex-row items-center gap-6 mb-6">
+          <!-- 內嵌隱私防護鎖頭 SVG -->
+          <div class="w-28 h-28 bg-skybase-50 rounded-3xl p-3 border-2 border-skybase-200 flex-shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 80 80" class="w-full h-full" aria-label="隱私防護鎖頭">
+              <path d="M40 8 L66 18 V38 C66 55 54 66 40 72 C26 66 14 55 14 38 V18 Z" fill="#E1F5FE" stroke="#0288D1" stroke-width="3.5"/>
+              <path d="M30 37 V29 C30 23 34 19 40 19 C46 19 50 23 50 29 V37" fill="none" stroke="#0277BD" stroke-width="4" stroke-linecap="round"/>
+              <rect x="25" y="36" width="30" height="22" rx="5" fill="#F9A825" stroke="#C65102" stroke-width="2.5"/>
+              <circle cx="40" cy="45" r="3" fill="#FFFFFF"/>
+              <path d="M40 48 V53" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h2 class="text-2xl font-black text-skybase-700">🔒 模組 A｜什麼是「隱私」？</h2>
+              <button onclick="speakText('日常生活中，不希望被人隨便看到或知道的事情，就是隱私。包括與自己有關的資訊或物品，例如聯絡簿、私人物品、電話號碼、住址、出生日期、個人身體，以及在廁所或更衣室等私密空間時，我們都有權決定不讓別人看到或知道。', this)" class="speak-btn text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀重點</button>
+            </div>
+            <p class="text-gray-700 text-base leading-relaxed">
+              日常生活中，<strong>不希望被人隨便看到或知道的事情</strong>，就是「隱私」。包含：
+              <span class="kw">個人身體</span> 、 <span class="kw">電話號碼</span> 、 <span class="kw">住址</span> 、 <span class="kw">出生日期</span> 、聯絡簿與私人物品，以及<strong>廁所、更衣室</strong>（有隔間與拉門保護）等私密空間。
+            </p>
+          </div>
+        </div>
+
+        <!-- 互動小遊戲：這是隱私嗎？ -->
+        <div class="bg-skybase-50 rounded-2xl p-4 sm:p-5 border border-skybase-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-skybase-700">🎯 隱私辨識小挑戰：這是隱私嗎？</h3>
+              <p class="text-xs sm:text-sm text-gray-600">幫下面 8 個項目分類，看看哪些屬於「🔒 隱私」，哪些屬於「📢 公開資訊」？</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="privacy-score" class="bg-white px-3 py-1.5 rounded-xl font-bold text-sm text-skybase-700 border border-skybase-200">進度：0 / 8</span>
+              <button onclick="resetPrivacyGame()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-gray-100 text-gray-700 font-bold text-sm border border-gray-200 transition">🔄 重置</button>
+            </div>
+          </div>
+          <div id="privacy-game-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- JS 動態生成 8 個分類卡片 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 模組 B：情境紅綠燈 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-grass-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-2xl font-black text-grass-800">🚦 模組 B｜隱私情境紅綠燈</h2>
+            <p class="text-gray-600 text-sm sm:text-base">讀讀看下面 6 個生活情境，判斷這是「正確保護／尊重」還是「侵犯隱私／不當做法」！</p>
+          </div>
+          <button onclick="resetTrafficGame()" class="px-3.5 py-2 rounded-xl bg-grass-100 hover:bg-grass-200 text-grass-800 font-bold text-sm transition">🔄 全部重做</button>
+        </div>
+        <div id="traffic-light-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- JS 動態生成 6 個情境卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：第 3 課 和同學和諧相處 ==================== -->
+    <section id="panel-l3" class="tab-panel space-y-8">
+      <!-- 模組 A：多元尊重翻翻卡 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-sun-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-2xl font-black text-amber-900">🌈 模組 A｜要尊重，不要歧視（多元翻翻卡）</h2>
+          <button onclick="speakText('每個人都有性別、膚色、身材、外貌、學習反應快或慢等差異，但是都擁有平等的權利。遇到和自己不一樣的人，要保持尊重與理解的態度。', this)" class="speak-btn text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀重點</button>
+        </div>
+        <p class="text-gray-700 text-base mb-5">
+          每個人都有不同之處，但都擁有 <span class="kw">平等</span> 的權利；遇到不一樣的人，要保持 <span class="kw">尊重</span> 與 <span class="kw">理解</span> 的態度。<strong>點擊卡片翻面看友善做法！</strong>
+        </p>
+        <div id="flip-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- JS 動態生成 6 張 3D 翻翻卡 -->
+        </div>
+      </div>
+
+      <!-- 模組 B：拒絕霸凌行動指南 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-red-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-2xl font-black text-red-700">✋ 模組 B｜以行動拒絕霸凌</h2>
+            <p class="text-gray-600 text-sm sm:text-base">當有人在校內或校外，長時間以語言、文字、圖畫或肢體動作欺負或騷擾他人，就可能是校園霸凌。</p>
+          </div>
+          <button onclick="speakText('常見的霸凌類型有四種：言語霸凌、關係霸凌、肢體霸凌、網路霸凌。霸凌事件的認定，需經過校園調查才能確認。', this)" class="speak-btn text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-skybase-100 text-skybase-700 border border-skybase-200">🔊 朗讀霸凌類型</button>
+        </div>
+
+        <!-- 4 大霸凌類型互動卡 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div class="bg-red-50 rounded-2xl p-4 border border-red-200">
+            <div class="text-2xl mb-1">🗣️</div>
+            <h3 class="font-black text-red-800 text-lg mb-1">言語霸凌</h3>
+            <p class="text-gray-700 text-sm leading-relaxed">嘲笑同學瘦弱矮小、亂取綽號、用言語或文字威脅同學。</p>
+          </div>
+          <div class="bg-orange-50 rounded-2xl p-4 border border-orange-200">
+            <div class="text-2xl mb-1">🚫</div>
+            <h3 class="font-black text-orange-800 text-lg mb-1">關係霸凌</h3>
+            <p class="text-gray-700 text-sm leading-relaxed">故意孤立、排擠同學，不讓同學參與團體活動。</p>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200">
+            <div class="text-2xl mb-1">🖐️</div>
+            <h3 class="font-black text-amber-900 text-lg mb-1">肢體霸凌</h3>
+            <p class="text-gray-700 text-sm leading-relaxed">毆打、推擠或傷害同學的身體。</p>
+          </div>
+          <div class="bg-purple-50 rounded-2xl p-4 border border-purple-200">
+            <div class="text-2xl mb-1">📱</div>
+            <h3 class="font-black text-purple-800 text-lg mb-1">網路霸凌</h3>
+            <p class="text-gray-700 text-sm leading-relaxed">在網路上散播謠言、用文字辱罵或攻擊他人。</p>
+          </div>
+        </div>
+
+        <!-- 重要觀念提示框 -->
+        <div class="bg-sun-100 border-2 border-sun-500 rounded-2xl p-4 mb-6 flex items-center gap-3">
+          <span class="text-2xl">📢</span>
+          <p class="text-amber-950 font-bold text-base">
+            重要觀念：霸凌事件的認定，需經過 <span class="kw">校園調查</span> 才能確認。
+          </p>
+        </div>
+
+        <!-- 勇敢行動三守則 ＋ 113 專線 -->
+        <h3 class="text-xl font-black text-grass-800 mb-3">🦸 勇敢行動三守則</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-grass-50 rounded-2xl p-4 border border-grass-200">
+            <div class="font-black text-grass-800 text-base mb-1.5">1. 自己被霸凌或被打時</div>
+            <p class="text-gray-700 text-sm leading-relaxed">勇敢說「不」、<strong>馬上離開現場</strong>，並告訴師長或信任的大人（不忍氣吞聲，也不以暴制暴）。</p>
+          </div>
+          <div class="bg-skybase-50 rounded-2xl p-4 border border-skybase-200">
+            <div class="font-black text-skybase-700 text-base mb-1.5">2. 看見同學被霸凌時</div>
+            <p class="text-gray-700 text-sm leading-relaxed">以實際行動幫助他，<strong>不加入嘲笑</strong>，立刻向老師或信任的大人求助。</p>
+          </div>
+          <div class="bg-red-50 rounded-2xl p-4 border-2 border-red-300">
+            <div class="font-black text-red-700 text-base mb-1.5">3. 遭遇暴力威脅時</div>
+            <p class="text-gray-700 text-sm leading-relaxed">勇敢求助，告知師長或撥打 <span class="inline-block bg-red-600 text-white font-black px-2 py-0.5 rounded-lg">113 保護專線</span> 尋求保護與協助。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 5：素養情境挑戰 ==================== -->
+    <section id="panel-quiz" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-sun-200 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-100">
+          <div>
+            <h2 class="text-2xl font-black text-amber-900">🏆 素養情境挑戰</h2>
+            <p class="text-sm text-gray-600">每次從 15 題題庫隨機抽出 6 題，選項順序也會重新洗牌！</p>
+          </div>
+          <button onclick="startNewQuiz()" class="px-4 py-2 rounded-xl bg-sun-500 hover:bg-sun-600 text-white font-bold text-sm shadow transition">
+            🔄 重新抽 6 題
+          </button>
+        </div>
+
+        <!-- 測驗進行區 -->
+        <div id="quiz-active-area">
+          <!-- 進度條 -->
+          <div class="mb-5">
+            <div class="flex justify-between text-sm font-bold text-gray-600 mb-1.5">
+              <span id="quiz-progress-text">第 1 / 6 題</span>
+              <span id="quiz-score-live" class="text-grass-700">目前答對：0 題</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+              <div id="quiz-progress-bar" class="bg-grass-500 h-3 rounded-full transition-all duration-300" style="width: 16.6%;"></div>
+            </div>
+          </div>
+
+          <!-- 題目卡片 -->
+          <div class="bg-grass-50 rounded-2xl p-5 border border-grass-200 mb-5">
+            <div class="flex items-start justify-between gap-3">
+              <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-gray-900 leading-relaxed"></h3>
+              <button id="quiz-speak-btn" onclick="speakCurrentQuestion(this)" class="speak-btn flex-shrink-0 px-3 py-1.5 rounded-xl bg-skybase-100 hover:bg-skybase-200 text-skybase-700 font-bold text-sm border border-skybase-200 transition">
+                🔊 朗讀題目
+              </button>
+            </div>
+          </div>
+
+          <!-- 選項列表 -->
+          <div id="quiz-options" class="space-y-3 mb-5">
+            <!-- JS 動態生成 4 個選項 -->
+          </div>
+
+          <!-- 即時回饋與解析 -->
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 mb-5 border-2">
+            <div id="quiz-feedback-title" class="font-black text-lg mb-1"></div>
+            <p id="quiz-feedback-exp" class="text-gray-800 text-base leading-relaxed"></p>
+          </div>
+
+          <!-- 下一題按鈕 -->
+          <div class="flex justify-end">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-2xl bg-grass-700 hover:bg-grass-800 text-white font-bold text-base shadow-md transition">
+              下一題 ➜
+            </button>
+          </div>
+        </div>
+
+        <!-- 測驗總結報告 -->
+        <div id="quiz-summary-area" class="hidden text-center space-y-5">
+          <div class="bg-sun-50 rounded-3xl p-6 border-2 border-sun-200">
+            <div id="summary-stars" class="text-4xl mb-2">⭐⭐⭐</div>
+            <h3 id="summary-title" class="text-2xl font-black text-amber-900 mb-1">挑戰完成！</h3>
+            <p id="summary-score" class="text-lg font-bold text-grass-700 mb-2"></p>
+            <p id="summary-msg" class="text-gray-700 text-base"></p>
+          </div>
+          <div id="summary-review" class="text-left space-y-3">
+            <!-- 本回合回顧 -->
+          </div>
+          <button onclick="startNewQuiz()" class="px-6 py-3 rounded-2xl bg-grass-700 hover:bg-grass-800 text-white font-bold text-base shadow-md transition">
+            🔄 重新抽 6 題挑戰
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-grass-200 py-4 text-center text-xs sm:text-sm text-gray-500">
+    快樂童年守護基地｜翰林三上社會 第四單元《健康成長的快樂童年》互動學習網頁
+  </footer>
+
+  <!-- ==================== JavaScript 互動邏輯 ==================== -->
+  <script>
+    // ---------- 全域狀態 ----------
+    let isGlobalMasked = false;
+    let currentSpeechRate = 1.0;
+    let currentSpeakBtn = null;
+
+    // ---------- Toast 訊息框（取代 alert） ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // ---------- 分頁切換 ----------
+    function switchTab(tabId) {
+      stopSpeech();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('panel-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabId;
+        if (isCurrent) {
+          btn.className = 'tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-grass-700 text-white shadow';
+        } else if (btn.dataset.tab === 'quiz') {
+          btn.className = 'tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-sun-100 text-amber-900 hover:bg-sun-200';
+        } else {
+          btn.className = 'tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition bg-grass-50 text-gray-700 hover:bg-grass-100';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Web Speech API 語音朗讀 ----------
+    function setSpeechRate(rate) {
+      currentSpeechRate = rate;
+      document.querySelectorAll('.rate-btn').forEach(b => {
+        b.classList.remove('bg-grass-700', 'text-white');
+        b.classList.add('text-gray-600');
+      });
+      const idMap = { 0.75: 'rate-075', 1.0: 'rate-100', 1.25: 'rate-125' };
+      const activeBtn = document.getElementById(idMap[rate]);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-grass-700', 'text-white');
+        activeBtn.classList.remove('text-gray-600');
+      }
+      showToast(`語音語速已調整為 ${rate}x`);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (currentSpeakBtn) {
+        currentSpeakBtn.classList.remove('speaking');
+        currentSpeakBtn = null;
+      }
+    }
+
+    function speakText(text, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器目前不支援語音朗讀功能');
+        return;
+      }
+      if (currentSpeakBtn === btnEl && window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-TW';
+        utter.rate = currentSpeechRate;
+        utter.onstart = () => {
+          if (btnEl) {
+            btnEl.classList.add('speaking');
+            currentSpeakBtn = btnEl;
+          }
+        };
+        utter.onend = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          currentSpeakBtn = null;
+        };
+        utter.onerror = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          currentSpeakBtn = null;
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('語音朗讀啟動失敗，請稍後再試');
+      }
+    }
+
+    // ---------- 全域重點關鍵字遮蔽自測 ----------
+    function toggleGlobalMask() {
+      setGlobalMask(!isGlobalMasked);
+    }
+
+    function setGlobalMask(mask) {
+      isGlobalMasked = mask;
+      const btn = document.getElementById('global-mask-btn');
+      document.querySelectorAll('.kw').forEach(el => {
+        if (mask) {
+          el.classList.add('masked');
+          el.classList.remove('revealed');
+        } else {
+          el.classList.remove('masked', 'revealed');
+        }
+      });
+      if (mask) {
+        btn.innerHTML = '👁️ 顯示全部重點';
+        btn.classList.replace('bg-sun-500', 'bg-skybase-600');
+        btn.classList.replace('hover:bg-sun-600', 'hover:bg-skybase-700');
+        showToast('已進入遮蔽自測模式！點擊綠色方塊揭曉答案');
+      } else {
+        btn.innerHTML = '🙈 切換遮蔽自測模式';
+        btn.classList.replace('bg-skybase-600', 'bg-sun-500');
+        btn.classList.replace('hover:bg-skybase-700', 'hover:bg-sun-600');
+        showToast('已顯示所有重點關鍵字');
+      }
+    }
+
+    // 點擊單一關鍵字方塊翻開
+    document.addEventListener('click', (e) => {
+      const kw = e.target.closest('.kw');
+      if (kw && kw.classList.contains('masked')) {
+        kw.classList.toggle('revealed');
+      }
+    });
+
+    // ---------- 第 1 課：安全放大鏡切換 ----------
+    function switchSafety(scene) {
+      const homeEl = document.getElementById('safety-home');
+      const outEl = document.getElementById('safety-outside');
+      const btnHome = document.getElementById('safety-btn-home');
+      const btnOut = document.getElementById('safety-btn-outside');
+      if (scene === 'home') {
+        homeEl.classList.remove('hidden');
+        outEl.classList.add('hidden');
+        btnHome.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition bg-grass-700 text-white shadow';
+        btnOut.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition text-grass-800 hover:bg-grass-200';
+      } else {
+        homeEl.classList.add('hidden');
+        outEl.classList.remove('hidden');
+        btnOut.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition bg-skybase-600 text-white shadow';
+        btnHome.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition text-grass-800 hover:bg-grass-200';
+      }
+    }
+
+    // ---------- 第 1 課：探究社會有絕招 4 步驟 ----------
+    const inquirySteps = [
+      {
+        title: '步驟 1｜找出事實',
+        desc: '思考生活中曾發生哪些會影響健康或安全的事情？',
+        example: '舉例：午餐時間同學夾飯菜時，有人說話把口水噴到餐盒裡。',
+      },
+      {
+        title: '步驟 2｜說明感受',
+        desc: '發生上面的情況時，心裡有什麼感受呢？',
+        example: '舉例：覺得不衛生，不太開心。',
+      },
+      {
+        title: '步驟 3｜提出發現',
+        desc: '有哪些方法可以改善這個情況呢？',
+        example: '舉例：和善提醒同學夾菜時不要說話。',
+      },
+      {
+        title: '步驟 4｜美好未來',
+        desc: '選擇想到的好方法實際做做看！',
+        example: '行動與分享：實際溫和提醒同學後，與同學分享行動後的感受及想法，一起打造更衛生的用餐環境。',
+      },
+    ];
+
+    function showInquiryStep(idx) {
+      document.querySelectorAll('.inq-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.className = 'inq-btn px-3 py-3 rounded-2xl font-bold text-sm sm:text-base bg-sun-500 text-white shadow transition';
+        } else {
+          b.className = 'inq-btn px-3 py-3 rounded-2xl font-bold text-sm sm:text-base bg-sun-100 text-amber-900 hover:bg-sun-200 transition';
+        }
+      });
+      const step = inquirySteps[idx];
+      document.getElementById('inq-content').innerHTML = `
+        <div class="font-black text-amber-900 text-lg mb-1">${step.title}</div>
+        <p class="text-gray-700 mb-2">${step.desc}</p>
+        <div class="bg-white rounded-xl p-3 border border-sun-200 font-bold text-grass-800">👉 ${step.example}</div>
+      `;
+    }
+
+    // ---------- 第 2 課：隱私辨識小挑戰 ----------
+    const privacyItems = [
+      { id: 1, label: '家裡電話號碼', isPrivacy: true, tip: '電話號碼是個人隱私，不可隨便告訴陌生人。' },
+      { id: 2, label: '家中住址', isPrivacy: true, tip: '住址屬於個人重要隱私資訊。' },
+      { id: 3, label: '出生日期', isPrivacy: true, tip: '出生日期屬於個人隱私資料。' },
+      { id: 4, label: '個人身體', isPrivacy: true, tip: '個人身體是不可以隨便讓人看到的隱私。' },
+      { id: 5, label: '體重', isPrivacy: true, tip: '體重也是個人有權保密的隱私資訊。' },
+      { id: 6, label: '聯絡簿與考卷成績', isPrivacy: true, tip: '未經同意不可偷看同學的聯絡簿或考卷成績。' },
+      { id: 7, label: '學校運動會的日期', isPrivacy: false, tip: '學校活動日期是大家都能知道的公開資訊。' },
+      { id: 8, label: '今天的營養午餐菜單', isPrivacy: false, tip: '營養午餐菜單是全校公開的資訊。' },
+    ];
+    let privacyState = {};
+
+    function renderPrivacyGame() {
+      const grid = document.getElementById('privacy-game-grid');
+      const solvedCount = Object.values(privacyState).filter(v => v === 'correct').length;
+      document.getElementById('privacy-score').textContent = `答對：${solvedCount} / ${privacyItems.length}`;
+
+      grid.innerHTML = privacyItems.map(item => {
+        const st = privacyState[item.id];
+        let cardBorder = 'border-skybase-200 bg-white';
+        let feedbackHtml = '';
+        if (st === 'correct') {
+          cardBorder = 'border-grass-500 bg-grass-50';
+          feedbackHtml = `<div class="mt-2 text-xs font-bold text-grass-700">✅ 答對！${item.tip}</div>`;
+        } else if (st === 'wrong') {
+          cardBorder = 'border-red-400 bg-red-50';
+          feedbackHtml = `<div class="mt-2 text-xs font-bold text-red-600">❌ 再想一想喔！${item.tip}</div>`;
+        }
+        return `
+          <div class="rounded-2xl p-3.5 border-2 ${cardBorder} flex flex-col justify-between transition">
+            <div class="font-black text-gray-800 text-base mb-3 text-center">${item.label}</div>
+            <div class="flex gap-2">
+              <button onclick="checkPrivacyItem(${item.id}, true)" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-skybase-100 hover:bg-skybase-200 text-skybase-700 transition">🔒 隱私</button>
+              <button onclick="checkPrivacyItem(${item.id}, false)" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-sun-100 hover:bg-sun-200 text-amber-900 transition">📢 公開</button>
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkPrivacyItem(id, choice) {
+      const item = privacyItems.find(i => i.id === id);
+      privacyState[id] = (choice === item.isPrivacy) ? 'correct' : 'wrong';
+      renderPrivacyGame();
+    }
+
+    function resetPrivacyGame() {
+      privacyState = {};
+      renderPrivacyGame();
+    }
+
+    // ---------- 第 2 課：情境紅綠燈 ----------
+    const trafficScenarios = [
+      {
+        id: 1,
+        text: '妮妮在服裝店試衣間發現有人偷看，立刻向店長反映。',
+        isGood: true,
+        exp: '遇到侵犯隱私時要立刻拒絕，並向可信任的大人或店長求助。',
+      },
+      {
+        id: 2,
+        text: '陌生人拿禮物問小朋友家裡的電話號碼，小朋友禮貌拒絕並說不需要禮物。',
+        isGood: true,
+        exp: '不可以把家裡或個人的隱私資料告訴陌生人，禮貌拒絕做得很好！',
+      },
+      {
+        id: 3,
+        text: '瀏覽網站時跳出視窗要求輸入姓名和電話，先停下來確認網站是否安全並詢問大人。',
+        isGood: true,
+        exp: '上網輸入個人隱私資料前，一定要先確認網站是否安全。',
+      },
+      {
+        id: 4,
+        text: '婷婷沒有經過同學的允許，就直接打開同學的書包或翻看考卷成績與筆記。',
+        isGood: false,
+        exp: '未經同意翻動別人物品或偷看成績筆記，是侵犯隱私的行為，容易引起爭執甚至觸犯法律。',
+      },
+      {
+        id: 5,
+        text: '小賢私下告訴我他爸媽離婚了，我為了讓大家安慰他，就把這件事告訴全班同學。',
+        isGood: false,
+        exp: '朋友私下傾訴的祕密應該替他保密，未經同意公開會傷害對方的隱私。',
+      },
+      {
+        id: 6,
+        text: '進入別人的房間前先敲門，且不去探聽同學的私密對話。',
+        isGood: true,
+        exp: '先敲門、不探聽，是尊重他人隱私的良好表現。',
+      },
+    ];
+    let trafficState = {};
+
+    function renderTrafficGame() {
+      const container = document.getElementById('traffic-light-list');
+      container.innerHTML = trafficScenarios.map(sc => {
+        const ans = trafficState[sc.id];
+        let fb = '';
+        if (ans !== undefined) {
+          const isRight = ans === sc.isGood;
+          fb = `
+            <div class="mt-3 p-3 rounded-xl text-sm font-bold ${isRight ? 'bg-grass-100 text-grass-800' : 'bg-red-100 text-red-800'}">
+              ${isRight ? '🎉 判斷正確！' : '💡 再確認一下：'}${sc.exp}
+            </div>
+          `;
+        }
+        return `
+          <div class="bg-grass-50/60 rounded-2xl p-4 border-2 border-grass-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <p class="font-bold text-gray-800 text-base leading-relaxed">${sc.id}. ${sc.text}</p>
+                <button onclick="speakText('${sc.text}', this)" class="speak-btn flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-skybase-100 text-skybase-700 border border-skybase-200">🔊</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex gap-2">
+                <button onclick="answerTraffic(${sc.id}, true)" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-grass-100 hover:bg-grass-200 text-grass-800 border border-grass-300 transition">🟢 正確保護／尊重</button>
+                <button onclick="answerTraffic(${sc.id}, false)" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-red-100 hover:bg-red-200 text-red-700 border border-red-300 transition">🔴 侵犯隱私／不當</button>
+              </div>
+              ${fb}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerTraffic(id, choice) {
+      trafficState[id] = choice;
+      renderTrafficGame();
+    }
+
+    function resetTrafficGame() {
+      trafficState = {};
+      renderTrafficGame();
+    }
+
+    // ---------- 第 3 課：多元尊重 3D 翻翻卡 ----------
+    const diversityCards = [
+      {
+        title: '性別不同',
+        emoji: '👦👧',
+        color: 'bg-skybase-50 border-skybase-200',
+        backText: '不因性別限制參與，例如女生也可以參加拔河比賽、男生也可以學芭蕾舞，尊重每個人的選擇。',
+      },
+      {
+        title: '膚色與飲食習慣不同',
+        emoji: '🍛🥖',
+        color: 'bg-sun-50 border-sun-200',
+        backText: '尊重不同文化與家庭飲食，例如有人愛吃麵包牛肉，有人愛吃媽媽烤的印尼沙嗲。',
+      },
+      {
+        title: '身材與外貌不同',
+        emoji: '😊👓',
+        color: 'bg-grass-50 border-grass-200',
+        backText: '不取笑同學身材高矮胖瘦或外貌特徵，絕不替同學亂取難聽的外號。',
+      },
+      {
+        title: '學習反應快或慢',
+        emoji: '📚✨',
+        color: 'bg-purple-50 border-purple-200',
+        backText: '不論同學學得快或慢，大家都要互相協助、耐心鼓勵，不嘲笑別人。',
+      },
+      {
+        title: '行動不便（如坐輪椅）',
+        emoji: '♿🤝',
+        color: 'bg-teal-50 border-teal-200',
+        backText: '鼓勵他一起參加班級趣味競賽，並在適當時機幫忙拿書包，而不是排擠他或替他寫作業。',
+      },
+      {
+        title: '意見與喜好不同',
+        emoji: '💬🌈',
+        color: 'bg-pink-50 border-pink-200',
+        backText: '專心聆聽同學說話，意見不同時尊重彼此，不強迫對方一定要聽從自己。',
+      },
+    ];
+
+    function renderFlipCards() {
+      const grid = document.getElementById('flip-cards-grid');
+      grid.innerHTML = diversityCards.map((c, idx) => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front ${c.color} border-2 p-5 flex flex-col items-center justify-center text-center shadow-sm">
+              <div class="text-5xl mb-3">${c.emoji}</div>
+              <h3 class="text-xl font-black text-gray-800 mb-2">${c.title}</h3>
+              <span class="text-xs font-bold text-gray-500 bg-white/80 px-3 py-1 rounded-full">👆 點擊翻面看尊重做法</span>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back bg-grass-700 text-white p-5 flex flex-col justify-between shadow-md">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-black text-sun-200 text-base">✅ ${c.title}</span>
+                  <button onclick="event.stopPropagation(); speakText('${c.title}。${c.backText}', this)" class="speak-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white">🔊 朗讀</button>
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed font-medium">${c.backText}</p>
+              </div>
+              <div class="text-xs text-grass-200 text-right">👆 再點一下翻回正面</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- 分頁 5：15 題素養情境題庫與隨機抽題 ----------
+    const questionBank = [
+      {
+        q: '關於兒童的「生存與成長」，下列哪一項敘述最正確？',
+        options: [
+          '每個人的生存與成長都應該受到家庭、學校與社會的保障',
+          '只有長大成人之後，才需要接受健康照顧與基本保護',
+          '只要待在家裡休息，不需要去學校就能讓身心健康發展',
+          '家庭只要提供玩具就好，食物與醫療都和兒童成長無關',
+        ],
+        ans: 0,
+        exp: '每個人的生存與成長都應該受到保障，家庭、社會與學校共同滿足生活需求並促進身心健康發展。',
+      },
+      {
+        q: '學校健康中心的護理師和到校服務的醫師，主要會幫學生做哪些事？',
+        options: [
+          '定期測量身高與體重，並安排接種疫苗與健康檢查',
+          '負責安排全班的掃地工作，並檢查同學的回家作業',
+          '每天幫學生準備營養午餐，並指揮校門口的交通秩序',
+          '教導同學如何製作海報，並主持班級的班會投票活動',
+        ],
+        ans: 0,
+        exp: '護理師定期幫學生測量身高、體重了解生長情形；醫師到校接種疫苗與健康檢查，幫助預防疾病。',
+      },
+      {
+        q: '使用家裡的瓦斯熱水器時，下列哪一種做法最符合安全原則？',
+        options: [
+          '選購有合格標章的熱水器，並保持通風、周邊不放雜物',
+          '把熱水器裝在緊閉的浴室裡面，比較不會被冷風吹到',
+          '在熱水器旁邊堆放厚重衣物與紙箱，方便隨時拿取使用',
+          '請沒有合格證照的朋友幫忙安裝，而且裝好後不用檢修',
+        ],
+        ans: 0,
+        exp: '瓦斯熱水器應選購合格標章、保持通風且周邊不放雜物，並由合格業者安裝與定期檢修。',
+      },
+      {
+        q: '小美走在馬路上，遵守交通號誌變化通行並注意來車，這樣做的主要原因是什麼？',
+        options: [
+          '保護自己不受意外傷害',
+          '減少走路時的身體疲勞',
+          '縮短等待紅綠燈的時間',
+          '和路人保持相同的步調',
+        ],
+        ans: 0,
+        exp: '外出時遵守交通號誌與注意來車，最主要是為了保護自己不受意外傷害。',
+      },
+      {
+        q: '學童在放學途中如果遇到危險或需要協助時，最安全的做法是什麼？',
+        options: [
+          '向具有「愛心服務站」標誌的店家求助',
+          '趕快往人煙稀少的小巷子裡躲起來',
+          '獨自躲進偏僻的公共廁所裡不敢出聲',
+          '直接上前和可疑的陌生人爭吵或反擊',
+        ],
+        ans: 0,
+        exp: '愛心服務站由內政部與教育部合作設立，遇到危險時可提供學童暫時的庇護或協助聯繫家人。',
+      },
+      {
+        q: '下列哪一項最符合「隱私」的正確定義？',
+        options: [
+          '個人希望保密、不想隨意被他人知道或看到的資訊或事情',
+          '班上每個人都應該公開分享給全校知道的生活趣事',
+          '老師在課堂上宣布的期末成績考查時間與考試範圍',
+          '學校布告欄張貼的運動會賽程表與營養午餐菜單',
+        ],
+        ans: 0,
+        exp: '日常生活中，不希望被人隨便看到或知道的事情，就是隱私。',
+      },
+      {
+        q: '上課討論「隱私」時，下列哪一位同學的觀念「不正確」？',
+        options: [
+          '阿國：「自己的事不能告訴陌生人，但是家人的事可以。」',
+          '小如：「如果有人侵犯我們的隱私，我們要勇敢拒絕。」',
+          '君君：「我們要保護自己的隱私，也要尊重別人的隱私。」',
+          '小倩：「朋友告訴我們的祕密，不能隨便告訴別人。」',
+        ],
+        ans: 0,
+        exp: '不管是自己還是家人的電話、住址等隱私資料，都不可以隨便告訴陌生人喔！',
+      },
+      {
+        q: '下列哪一位同學的行為，明顯侵犯了朋友的隱私？',
+        options: [
+          '未經同學允許，直接打開同學的書包翻找東西',
+          '看到同學褲子拉鍊沒拉，趕快小聲提醒他拉好',
+          '看到同學上體育課摔倒，立刻跑過去扶他起來',
+          '進入好朋友的房間以前，先有禮貌地敲敲房門',
+        ],
+        ans: 0,
+        exp: '未經允許翻動別人的書包、筆記或考卷，都是侵犯他人隱私的行為。',
+      },
+      {
+        q: '瀏覽網站時，如果遇到必須輸入姓名、電話等個人隱私資料的情況，應該怎麼辦？',
+        options: [
+          '先停下來確認這個網站是否安全，並請教大人',
+          '為了趕快領取網站贈品，立刻把資料全部填寫送出',
+          '把好朋友的姓名和家裡電話填進去，就不會洩漏自己的',
+          '只要網站畫面看起來很可愛，就可以安心輸入任何資料',
+        ],
+        ans: 0,
+        exp: '上網遇到要求填寫個人資料時，一定要先確認網站是否安全，不可隨意洩漏。',
+      },
+      {
+        q: '班上有同學因為腳受傷而坐輪椅上課，我們應該怎麼對待這位同學？',
+        options: [
+          '放學時主動幫忙拿書包，並鼓勵他一起參與班級活動',
+          '為了讓他專心養傷，主動幫他把所有回家作業都寫完',
+          '為了讓他有大一點的空間，把他的座位單獨移到走廊上',
+          '為了讓他考出好成績，考試時偷偷把自己的答案借他抄',
+        ],
+        ans: 0,
+        exp: '尊重並適度協助坐輪椅的同學（如幫忙拿書包、鼓勵參與活動），才是真正的友善相處。',
+      },
+      {
+        q: '當我們遇到飲食習慣、膚色或興趣喜好和自己不一樣的同學時，應該抱持什麼態度？',
+        options: [
+          '保持尊重與理解的態度，欣賞彼此的不同',
+          '要求對方改成和自己一樣的習慣，才算合群',
+          '覺得對方很奇怪，私下找其他同學一起取笑他',
+          '刻意保持距離，以後分組活動都不邀請他參加',
+        ],
+        ans: 0,
+        exp: '每個人都有不同之處，但都擁有平等的權利，應保持尊重與理解的態度。',
+      },
+      {
+        q: '關於「校園霸凌」的敘述，下列哪一項是正確的？',
+        options: [
+          '在網路上用文字辱罵或散播謠言，也屬於霸凌行為',
+          '只要沒有動手打人，幫同學取難聽的外號就不算霸凌',
+          '只要同學之間發生一次小吵架，不用調查就是霸凌',
+          '被霸凌時為了維持友誼，應該忍耐並假裝什麼事都沒發生',
+        ],
+        ans: 0,
+        exp: '網路上散播謠言或罵人屬於網路霸凌；取難聽外號屬言語霸凌；霸凌認定需經校園調查。',
+      },
+      {
+        q: '如果同學因為生氣而隨意打我們出氣時，我們應該怎麼辦？',
+        options: [
+          '馬上離開現場，並且告訴師長或信任的大人',
+          '立刻用力打回去，讓對方知道自己也不是好惹的',
+          '為了維持彼此的友誼，只好站在原地乖乖讓他打',
+          '放學後找高年級的學長姐一起去堵他、教訓他',
+        ],
+        ans: 0,
+        exp: '面對肢體暴力或霸凌，應保護自身安全、馬上離開並告知師長，不忍氣吞聲也不以暴制暴。',
+      },
+      {
+        q: '小偉在走廊上看到一群同學在取笑阿華，阿華顯得很不開心，小偉應該怎麼做最適當？',
+        options: [
+          '向老師或信任的大人求助，並關心安慰阿華',
+          '加入大家一起取笑阿華，以免自己也被排擠',
+          '假裝完全沒有看到這件事，低著頭迅速離開',
+          '站在旁邊看熱鬧，還把過程錄下來傳到網路上',
+        ],
+        ans: 0,
+        exp: '看到同學被霸凌時，要以實際行動幫助他，立刻向老師或信任的大人求助。',
+      },
+      {
+        q: '如果在生活中不幸遭受暴力對待或威脅，應該撥打哪一支專線尋求保護與協助？',
+        options: [
+          '113 保護專線',
+          '165 反詐騙專線',
+          '117 報時專線',
+          '104 查號台專線',
+        ],
+        ans: 0,
+        exp: '遇到家庭暴力或暴力威脅時，要勇敢求助，可告知師長或撥打 24 小時的「113 保護專線」。',
+      },
+    ];
+
+    let quizSession = [];
+    let currentQIdx = 0;
+    let quizScore = 0;
+    let quizRecords = [];
+    let hasAnsweredCurrent = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startNewQuiz() {
+      stopSpeech();
+      const picked = shuffleArray(questionBank).slice(0, 6);
+      quizSession = picked.map(item => {
+        const taggedOptions = item.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans,
+        }));
+        return {
+          q: item.q,
+          exp: item.exp,
+          options: shuffleArray(taggedOptions),
+        };
+      });
+      currentQIdx = 0;
+      quizScore = 0;
+      quizRecords = [];
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      document.getElementById('quiz-summary-area').classList.add('hidden');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      hasAnsweredCurrent = false;
+      const qObj = quizSession[currentQIdx];
+      document.getElementById('quiz-progress-text').textContent = `第 ${currentQIdx + 1} / ${quizSession.length} 題`;
+      document.getElementById('quiz-score-live').textContent = `目前答對：${quizScore} 題`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQIdx + 1) / quizSession.length) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = `${currentQIdx + 1}. ${qObj.q}`;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('quiz-options');
+      optContainer.innerHTML = qObj.options.map((opt, i) => `
+        <button onclick="selectQuizOption(${i})" id="opt-btn-${i}" class="w-full text-left p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-grass-500 hover:bg-grass-50 font-bold text-gray-800 text-base transition flex items-start gap-3">
+          <span class="flex-shrink-0 w-7 h-7 rounded-full bg-grass-100 text-grass-800 flex items-center justify-center text-sm font-black">${labels[i]}</span>
+          <span class="leading-relaxed">${opt.text}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = (currentQIdx === quizSession.length - 1) ? '查看挑戰結果 🏆' : '下一題 ➜';
+    }
+
+    function speakCurrentQuestion(btnEl) {
+      const qObj = quizSession[currentQIdx];
+      const labels = ['A', 'B', 'C', 'D'];
+      const optSpeech = qObj.options.map((o, i) => `選項${labels[i]}：${o.text}`).join('。');
+      speakText(`第${currentQIdx + 1}題。${qObj.q}。${optSpeech}`, btnEl);
+    }
+
+    function selectQuizOption(idx) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+      const qObj = quizSession[currentQIdx];
+      const chosen = qObj.options[idx];
+      const isRight = chosen.isCorrect;
+
+      if (isRight) quizScore++;
+      const correctOpt = qObj.options.find(o => o.isCorrect);
+      quizRecords.push({
+        q: qObj.q,
+        chosenText: chosen.text,
+        correctText: correctOpt.text,
+        isRight,
+        exp: qObj.exp,
+      });
+
+      // 標示各選項顏色
+      qObj.options.forEach((opt, i) => {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        btn.disabled = true;
+        if (opt.isCorrect) {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-grass-600 bg-grass-100 font-bold text-grass-900 text-base flex items-start gap-3';
+        } else if (i === idx && !opt.isCorrect) {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-red-400 bg-red-50 font-bold text-red-800 text-base flex items-start gap-3';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-gray-100 bg-gray-50 font-bold text-gray-400 text-base flex items-start gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbExp = document.getElementById('quiz-feedback-exp');
+      fb.classList.remove('hidden', 'bg-grass-50', 'border-grass-400', 'bg-red-50', 'border-red-300');
+      if (isRight) {
+        fb.classList.add('bg-grass-50', 'border-grass-400');
+        fbTitle.textContent = '🎉 答對了！你真是守護小達人！';
+        fbTitle.className = 'font-black text-lg mb-1 text-grass-800';
+      } else {
+        fb.classList.add('bg-red-50', 'border-red-300');
+        fbTitle.textContent = '💡 差一點點！一起來看看觀念解析：';
+        fbTitle.className = 'font-black text-lg mb-1 text-red-700';
+      }
+      fbExp.textContent = qObj.exp;
+      document.getElementById('quiz-score-live').textContent = `目前答對：${quizScore} 題`;
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      stopSpeech();
+      if (currentQIdx < quizSession.length - 1) {
+        currentQIdx++;
+        renderCurrentQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-active-area').classList.add('hidden');
+      document.getElementById('quiz-summary-area').classList.remove('hidden');
+
+      const total = quizSession.length;
+      const pct = Math.round((quizScore / total) * 100);
+      let stars = '⭐';
+      let msg = '再多複習一下重點樹狀圖，下次一定會更棒！';
+      if (quizScore === total) {
+        stars = '⭐⭐⭐';
+        msg = '滿分過關！你已經完全掌握第四單元的健康、安全、隱私與友善相處觀念了！';
+      } else if (quizScore >= 4) {
+        stars = '⭐⭐';
+        msg = '表現很優秀！把答錯的那幾題再看一次，就能拿滿分囉！';
+      }
+
+      document.getElementById('summary-stars').textContent = stars;
+      document.getElementById('summary-score').textContent = `本次成績：答對 ${quizScore} / ${total} 題（${pct} 分）`;
+      document.getElementById('summary-msg').textContent = msg;
+
+      const reviewHtml = quizRecords.map((r, i) => `
+        <div class="p-4 rounded-2xl border-2 ${r.isRight ? 'border-grass-200 bg-grass-50/70' : 'border-red-200 bg-red-50/70'}">
+          <div class="font-bold text-gray-900 mb-1">${i + 1}. ${r.q}</div>
+          <div class="text-sm font-bold ${r.isRight ? 'text-grass-700' : 'text-red-700'}">
+            ${r.isRight ? '✅ 你的答案：' + r.chosenText : '❌ 你的答案：' + r.chosenText + ' ｜ 正解：' + r.correctText}
+          </div>
+          <div class="text-xs sm:text-sm text-gray-600 mt-1">💡 ${r.exp}</div>
+        </div>
+      `).join('');
+      document.getElementById('summary-review').innerHTML = reviewHtml;
+    }
+
+    // ---------- 初始化 ----------
+    window.onload = function () {
+      showInquiryStep(0);
+      renderPrivacyGame();
+      renderTrafficGame();
+      renderFlipCards();
+      startNewQuiz();
+    };
+  </script>
+</body>
+</html>
